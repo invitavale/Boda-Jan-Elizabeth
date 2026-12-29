@@ -21,7 +21,7 @@ function Sobre(op) {
       vec2 n=(t.xy-.5)*2.;
       vec3 B=cross(N,T); vec3 nn=normalize(N+T*n.x*.46+B*n.y*.46);
       float d=max(dot(nn,uL),0.);
-      vec3 c=mix(vec3(.418,.452,.285),vec3(.490,.525,.345),smoothstep(.25,.75,t2.z*.65+t.z*.35))*tono;
+      vec3 c=mix(vec3(.925,.868,.765),vec3(.970,.922,.835),smoothstep(.25,.75,t2.z*.65+t.z*.35))*tono;
       float v=.30+.86*d; return c*(v<.92?v:.92+(v-.92)*.42);
     }`;
 
@@ -61,10 +61,10 @@ function Sobre(op) {
       void main(){
         if(uS.z>.5){ gl_FragColor=vec4(uS.w,0.,0.,uS.w); return; }
         vec3 N=vec3(0.,-sin(vT),cos(vT)), T=vec3(1.,0.,0.);
-        if(!gl_FrontFacing){ /* revés: forro crema */ vec3 r=papel(vQ,-N,T,1.)*vec3(2.02,1.80,2.50); gl_FragColor=vec4(r,1.); return; }
+        if(!gl_FrontFacing){ /* revés: forro oliva */ vec3 r=papel(vQ,-N,T,1.)*vec3(.46,.56,.42); gl_FragColor=vec4(r,1.); return; }
         vec3 c=papel(vQ,N,T,1.03);
         float b=(bordeV(vQ.x,uG.y)-vQ.y);                     // canto del papel
-        c=mix(c,vec3(.80,.66,.38)*(.80+.25*max(0.,cos(vT))),smoothstep(3.,1.8,b)*.9);  // filo dorado
+        c=mix(c,vec3(.72,.55,.27)*(.80+.25*max(0.,cos(vT))),smoothstep(3.,1.8,b)*.9);  // filo dorado
         c*=1.-.10*smoothstep(22.,0.,b)*smoothstep(0.,4.,b);
         vec2 s=vQ-uK.xy-uK.z*vec2(.07,.11); float r=length(s)/uK.z;  // sombra del sello
         c*=1.-.46*smoothstep(1.10,.80,r);
@@ -92,10 +92,10 @@ function Sobre(op) {
         vec3 lat=papel(vec2(q.y,q.x)*vec2(izq,1.)+vec2(300.,90.),normalize(vec3(.05*izq,-.02,1.)),T,.985);
         lat*=1.-.20*smoothstep(-15.,0.,inf)-.10*smoothstep(-46.,0.,inf);
         vec3 ab=papel(q+vec2(140.,410.),normalize(vec3(0.,-.035,1.)),T,1.);
-        ab=mix(ab,vec3(.80,.66,.38),smoothstep(2.6,1.5,inf)*.9); 
+        ab=mix(ab,vec3(.72,.55,.27),smoothstep(2.6,1.5,inf)*.9); 
         c=mix(lat,ab,smoothstep(-.6,.6,inf));
-        c=mix(c,vec3(.80,.66,.38)*.95,smoothstep(2.6,1.5,b)*step(inf,0.)*.9);
-        c*=1.-.60*sm.r*vec3(1.02,.95,1.02);                    // sombra cálida
+        c=mix(c,vec3(.72,.55,.27)*.95,smoothstep(2.6,1.5,b)*step(inf,0.)*.9);
+        c*=1.-.58*sm.r*vec3(.86,.96,1.05);                    // sombra cálida
         c*=mix(1.05,.97,smoothstep(.15,1.,vS.y/uR.y));
         float sv=clamp(sm.r*.75+sm.g*(1.-a)*.85,0.,.40)*uV;    // sombra sobre el fondo
         gl_FragColor=vec4(c*a, a+(1.-a)*sv);
